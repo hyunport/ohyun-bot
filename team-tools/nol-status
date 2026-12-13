@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""학원 노트북 놀다가 서비스 한 줄 점검 (2026-12-03, 집 PC Claude가 만듦).
+
+사용: nol-status            (노트북에서)
+      ssh laptop .local/bin/nol-status   (집 PC에서)
+읽기만 한다. 아무것도 켜거나 끄지 않고, 외부 API(TMAP·카카오)도 부르지 않는다.
+"""
+import json
+import subprocess
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+KST = timezone(timedelta(hours=9))
+OK, BAD, WARN = "✅", "❌", "⚠️ "
+
+
+def sh(*cmd: str, timeout: int = 10) -> str:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout.strip()
+    except Exception:
+        return ""
+
+
+def http(url: str, timeout: int = 5) -> tuple[int, str]:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as res:
+            return res.status, res.read(4000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as err:
+        return err.code, ""
+    except Exception:
+        return 0, ""
+
+
+def line(mark: str, name: str, text: str) -> None:
+    import unicodedata
+    width = sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in name)
+    print(f"{mark} {name}{' ' * max(1, 11 - width)}{text}")
+
+
+def main() -> None:
+    now = datetime.now(KST)
+    print(f"놀다가 노트북 점검 · {now:%m-%d %H:%M}")
+
+    code, body = http("http://127.0.0.1:8000/api/v1/health")
+    try:
+        health = json.loads(body)
+    except ValueError:
+        health = {}
+    api_ok = code == 200 and health.get("status") == "ok"
+    line(OK if api_ok else BAD, "API", f"{health.get('status', code or '응답 없음')} (DB {health.get('db', '?')}, redis {health.get('redis', '?')})")
+
+    code, _ = http("http://127.0.0.1:3000/", timeout=10)
+    line(OK if code == 200 else BAD, "화면", str(code or "응답 없음"))
+
+    rows = sh("docker", "ps", "-a", "--filter", "label=com.docker.compose.project=nol",
+              "--format", "{{.Names}}\t{{.State}}\t{{.Status}}").splitlines()
+    running = [r.split("\t")[0] for r in rows if "\trunning\t" in r]
+    done_ok = [r.split("\t")[0] for r in rows if "\texited\t" in r and "Exited (0)" in r]
+    bad = [r.split("\t")[0] for r in rows if r.split("\t")[0] not in running + done_ok]
+    expect_running = {"nol-api", "nol-web", "nol-db", "nol-redis", "nol-scheduler", "nol-agent-worker"}
+    missing = sorted(expect_running - set(running))
+    mark = OK if not missing and not bad else BAD
+    text = f"{len(running)}개 실행 중 / 준비 작업 {len(done_ok)}개 정상 종료"
+    if missing or bad:
+        text += f" · 문제: {', '.join(missing + bad)}"
+    line(mark, "컨테이너", text)
+
+    code, body = http("http://127.0.0.1:4040/api/tunnels", timeout=3)
+    try:
+        urls = [t.get("public_url", "") for t in json.loads(body).get("tunnels", [])]
+    except ValueError:
+        urls = []
+    line(OK if urls else BAD, "ngrok", urls[0] if urls else "꺼짐 (5분 안에 cron이 다시 켬, 바로 켜기: ~/noldaga-tunnel/run.sh)")
+
+    wanted = {"ROUTE_PROVIDER": "ROUTE_PROVIDER", "ROUTE_TMAP_DAILY_LIMIT": "TMAP",
+              "ROUTE_KAKAO_DAILY_LIMIT": "KAKAO", "METRO_ELEVATOR_LIVE": "LIVE"}
+    env = {}
+    for kv in sh("docker", "exec", "nol-api", "env").splitlines():
+        key, _, value = kv.partition("=")
+        if key in wanted:
+            env[wanted[key]] = value
+    quota_raw = sh("docker", "exec", "nol-api", "cat", "/var/lib/noldaga/route_quota.json")
+    try:
+        quota = json.loads(quota_raw)
+    except ValueError:
+        quota = {}
+    counts = quota.get("counts", {}) if quota.get("date") == f"{now:%Y-%m-%d}" else {}
+    provider = env.get("ROUTE_PROVIDER", "?")
+    line(OK if provider == "real" else WARN, "경로", "실제 경로 (real)" if provider == "real" else f"{provider} (실제 경로 아님)")
+
+    tmap_limit = int(env.get("TMAP") or 10)
+    tmap_used = int(counts.get("tmap", 0))
+    nxt = "다음 검색은 TMAP" if tmap_used < tmap_limit else "다음 검색부터 카카오"
+    line(OK, "TMAP", f"오늘 {tmap_used}/{tmap_limit}회 → {nxt}")
+    kakao_limit = int(env.get("KAKAO") or 1000)
+    line(OK, "카카오", f"오늘 경로 {counts.get('kakao', 0)}/{kakao_limit}회 · 장소 검색 {counts.get('kakao_local', 0)}회")
+
+    live = env.get("LIVE", "")
+    line(OK if live == "true" else WARN, "엘리베이터", "실시간 켜짐" if live == "true" else "저장 파일 사용 (실시간 꺼짐)")
+
+    deployed = Path.home() / "nol-deploy" / "DEPLOYED"
+    line(OK, "배포 버전", deployed.read_text().strip() if deployed.exists() else "기록 없음")
+
+
+if __name__ == "__main__":
+    main()

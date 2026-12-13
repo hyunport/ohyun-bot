@@ -1,0 +1,144 @@
+{
+  "bot_name": "오비서",
+  "timezone": "Asia/Seoul",
+  "discord": {
+    "api_base": "https://discord.com/api/v10",
+    "user_agent": "DiscordBot (local, 1)",
+    "token_file": "~/.config/discord/.bot_token",
+    "guild_id": "100000000000000001",
+    "ohyun_user_id": "100000000000000002",
+    "channels": {
+      "100000000000000003": "일반",
+      "100000000000000004": "수다방",
+      "100000000000000005": "깃허브",
+      "100000000000000006": "팀장공지방",
+      "100000000000000007": "ui공유"
+    },
+    "max_message_length": 2000
+  },
+  "members": {
+    "100000000000000008": {
+      "name": "팀원A",
+      "slug": "member-a",
+      "branch": "origin/member-a"
+    },
+    "100000000000000009": {
+      "name": "팀원B",
+      "slug": "member-b",
+      "branch": "origin/member-b"
+    },
+    "100000000000000010": {
+      "name": "팀원C",
+      "slug": "member-c",
+      "branch": "origin/member-c"
+    },
+    "100000000000000011": {
+      "name": "팀원D",
+      "slug": "member-d",
+      "branch": "origin/member-d"
+    }
+  },
+  "git": {
+    "repo_path": "~/work/Final3team",
+    "worktree_path": "~/automation/Final3team-auto",
+    "ohyun_branch": "ohyun",
+    "ohyun_web_branch": "ohyun-web",
+    "forbidden_push_branches": [
+      "main",
+      "master"
+    ],
+    "watch_branches": [
+      "origin/member-a",
+      "origin/member-b",
+      "origin/member-d",
+      "origin/member-c"
+    ],
+    "foreign_merge_refs": [
+      "origin/ohyun",
+      "origin/ohyun-web",
+      "origin/main"
+    ],
+    "backend_prefix": "backend/"
+  },
+  "agy": {
+    "binary": "~/.gemini/bin/agy",
+    "model": "gemini-4-neon-high",
+    "mode": "auto",
+    "sandbox": true,
+    "prompt_template": "prompts/agy_task.md",
+    "max_daily_runs": 20,
+    "timeout_seconds": 2400
+  },
+  "testing": {
+    "backend_test_command": "cd backend && uv run --offline --with-requirements api/requirements.txt --with-requirements requirements-dev.txt pytest tests -q --ignore=tests/agents"
+  },
+  "deploy": {
+    "laptop_update_command": [],
+    "_note": "12/3 학원 노트북은 docker compose(nol-deploy) + ~/docs/LastPj/DB/tools/nol_laptop_deploy.sh로 배포. 예전 ~/noldaga_demo.sh 삭제 → 자동 갱신 끔(빈 목록)"
+  },
+  "daily_summary": {
+    "model": "gemini-4-neon-high",
+    "prompt_template": "prompts/daily_summary.md",
+    "lock_wait_interval_seconds": 30,
+    "lock_wait_max_seconds": 1200
+  },
+  "laptop": {
+    "ssh_host": "laptop",
+    "log_path": "~/noldaga-autoupdate.log",
+    "tail_lines": 300,
+    "timeout_seconds": 20,
+    "enabled": false,
+    "_note": "12/3 예전 자동갱신 로그(~/noldaga-autoupdate.log) 삭제 → 노트북 로그 감시 끔"
+  },
+  "policy": {
+    "bundle_window_minutes": 30,
+    "green_max_changed_files": 5,
+    "blocked_migration_patterns": [
+      ".sql",
+      "migrations/",
+      "Docs/Step 2/db/"
+    ],
+    "busy_branch_include_patterns": [
+      "ohyun-*"
+    ],
+    "busy_branch_exclude_patterns": [
+      "ohyun-web",
+      "ohyun-web-fix"
+    ],
+    "extra_busy_paths": [],
+    "ohyun_owned_paths": [
+      "backend/api/routers/festivals/catalog.py",
+      "backend/api/routers/festivals/info.py",
+      "backend/api/routers/routes/",
+      "backend/api/routers/accounts/",
+      "backend/api/routers/community/",
+      "backend/api/routers/assistant/",
+      "backend/api/routers/admin/festival_review.py",
+      "backend/api/providers/tmap.py",
+      "backend/api/providers/kakao.py",
+      "backend/api/realtime/chat_socket.py",
+      "backend/api/realtime/job_events.py",
+      "backend/api/main.py"
+    ],
+    "ohyun_owned_keywords": [
+      "festival",
+      "route",
+      "account",
+      "auth",
+      "companion",
+      "chat",
+      "friend",
+      "notification",
+      "report",
+      "assistant",
+      "crowd",
+      "festival_review"
+    ]
+  },
+  "paths": {
+    "state_dir": "state",
+    "draft_file": "~/docs/LastPj/진행/디스코드_모아보내기.md",
+    "log_file": "~/docs/LastPj/진행/자동처리_기록.md",
+    "team_log_dir": "~/docs/LastPj/진행/팀원작업"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "description": "예시 4: 예시 3과 같은 멘션 단독 요청이지만, agy가 바꾼 파일이 오현 작업 중 파일(예: ohyun-5type)과 겹침 (🟡 확인 필요 기대)",
+  "discord_messages": [
+    {
+      "id": "100000000000000015",
+      "channel_id": "100000000000000007",
+      "channel_name": "ui공유",
+      "timestamp": "2026-11-27T11:35:00+09:00",
+      "author": {
+        "id": "100000000000000008",
+        "username": "jyeyeyej",
+        "global_name": "AIO 1기_팀원A",
+        "bot": false
+      },
+      "mention_everyone": false,
+      "mentions": [
+        {
+          "id": "100000000000000002"
+        }
+      ],
+      "content": "<@100000000000000002> 동행 글 목록에 축제 이름 칸 추가해 주세요"
+    }
+  ],
+  "git_commits": [],
+  "can_merge_ohyun": true,
+  "busy_files": [
+    "backend/api/schemas/companions.py",
+    "backend/api/routers/plans/itinerary.py"
+  ],
+  "mock_agy_result": {
+    "level": "green",
+    "summary": "동행 글 목록 응답에 festival_name(축제 이름) 필드를 추가하고 백엔드 시험 통과를 확인했습니다.",
+    "changed_files": [
+      "backend/api/schemas/companions.py",
+      "backend/tests/api/test_companions.py"
+    ],
+    "tests": {
+      "passed": 744,
+      "failed": 0,
+      "skipped": 98,
+      "command": "cd backend && uv run --offline --with-requirements api/requirements.txt --with-requirements requirements-dev.txt pytest tests -q --ignore=tests/agents"
+    },
+    "behavior_change": false,
+    "behavior_change_reason": "기존 응답 필드를 그대로 유지하고 선택 필드 festival_name만 추가함",
+    "reply_text": "팀원A님 동행 글 목록에 축제 이름(festival_name) 칸 추가 작업해 두었습니다. 현재 작업 중인 파일과 겹쳐 충돌 방지를 위해 확인 후 바로 반영해 드릴게요!",
+    "commit": "d4e5f6a7b8c901234567890abcdef12345678901"
+  }
+}

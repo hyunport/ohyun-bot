@@ -1,0 +1,65 @@
+{
+  "description": "예시 1: 팀원(팀원A)이 백엔드를 직접 수정해 origin/member-a에 커밋한 건 — 멘션과 묶였지만 팀원 백엔드 커밋 포함이라 팀 규칙상 오현 확인 필요 (🟡 확인 필요 기대)",
+  "discord_messages": [
+    {
+      "id": "100000000000000012",
+      "channel_id": "100000000000000007",
+      "channel_name": "ui공유",
+      "timestamp": "2026-11-27T10:46:44+09:00",
+      "author": {
+        "id": "100000000000000008",
+        "username": "jyeyeyej",
+        "global_name": "AIO 1기_팀원A",
+        "bot": false
+      },
+      "mention_everyone": false,
+      "mentions": [
+        {
+          "id": "100000000000000002"
+        }
+      ],
+      "content": "<@100000000000000002> 동행 전체 모집글 피드 API 추가(GET /api/v1/companion-posts)해서 백엔드 5개 파일 수정했어요. 기존 축제별 API는 삭제하거나 변경하지 않았고 DB 마이그레이션 수정도 없어요. 전체 피드 API 반영 부탁드립니다!"
+    }
+  ],
+  "git_commits": [
+    {
+      "sha": "7f64f07836bb2e15fb73474e86a075432b18abec",
+      "branch": "origin/member-a",
+      "timestamp": "2026-11-27T10:31:22+09:00",
+      "subject": "동행 전체 모집글 피드 API 추가 (백엔드 5개 파일)",
+      "changed_files": [
+        "backend/api/repositories/companions.py",
+        "backend/api/routers/community/companions.py",
+        "backend/api/schemas/companions.py",
+        "backend/api/services/mock_companions.py",
+        "backend/tests/api/test_companions.py",
+        "frontend/src/features/community/companions/CompanionsView.tsx",
+        "frontend/src/features/community/companions/api.ts",
+        "frontend/src/features/community/companions/companions.test.tsx"
+      ],
+      "backend_diff": "diff --git a/backend/api/routers/community/companions.py b/backend/api/routers/community/companions.py\n--- a/backend/api/routers/community/companions.py\n+++ b/backend/api/routers/community/companions.py\n@@ -15,0 +16,12 @@\n+@router.get('/companion-posts', response_model=FeedPostList)\n+async def list_companion_post_feed(...):\n+    ..."
+    }
+  ],
+  "can_merge_ohyun": true,
+  "mock_agy_result": {
+    "level": "green",
+    "summary": "팀원A님의 동행 전체 모집글 피드 API(GET /api/v1/companion-posts) 백엔드 5개 파일 변경을 ohyun 기준 브랜치에 반영하고 전체 백엔드 시험 통과를 확인했습니다.",
+    "changed_files": [
+      "backend/api/repositories/companions.py",
+      "backend/api/routers/community/companions.py",
+      "backend/api/schemas/companions.py",
+      "backend/api/services/mock_companions.py",
+      "backend/tests/api/test_companions.py"
+    ],
+    "tests": {
+      "passed": 742,
+      "failed": 0,
+      "skipped": 98,
+      "command": "cd backend && uv run --offline --with-requirements api/requirements.txt --with-requirements requirements-dev.txt pytest tests -q --ignore=tests/agents"
+    },
+    "behavior_change": false,
+    "behavior_change_reason": "신규 엔드포인트 GET /api/v1/companion-posts만 추가했으며 기존 축제별 동행 API 동작은 그대로 유지됨",
+    "reply_text": "팀원A님 동행 전체 모집글 피드 API 변경 내역과 백엔드 시험(742 통과·0 실패) 확인했습니다. 팀 규칙상 백엔드 직접 수정 건은 제가 확인 후 반영해 드릴게요!",
+    "commit": "a1b2c3d4e5f678901234567890abcdef12345678"
+  }
+}

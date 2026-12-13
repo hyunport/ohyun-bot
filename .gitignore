@@ -1,0 +1,7 @@
+# 상태·실행 로그·잠금 파일 제외
+state/
+
+# Python 캐시 제외
+__pycache__/
+*.py[cod]
+.pytest_cache/

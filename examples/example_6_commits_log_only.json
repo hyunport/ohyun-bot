@@ -1,0 +1,32 @@
+{
+  "description": "예시 6: 팀원 커밋 2건(화면·backend/api·agents·문서 혼합, Discord 멘션 없음) — AI·DM·자동처리_기록 없이 팀원작업/YYYY-MM-DD.md 기록만 수행",
+  "discord_messages": [],
+  "git_commits": [
+    {
+      "sha": "50b7f501a2b3c4d5e6f708192a3b4c5d6e7f8091",
+      "branch": "origin/member-d",
+      "timestamp": "2026-11-30T09:28:15+09:00",
+      "subject": "Cover source and time errors in agent pipeline",
+      "changed_files": [
+        "backend/agents/planner.py",
+        "backend/agents/source_validator.py",
+        "backend/agents/time_parser.py",
+        "backend/tests/agents/test_planner.py",
+        "backend/tests/agents/test_time_parser.py",
+        "Docs/Step 2/agent_error_handling.md"
+      ]
+    },
+    {
+      "sha": "8a4c2d19b0e1f2a3c4d5e6f7890123456789abcd",
+      "branch": "origin/member-a",
+      "timestamp": "2026-11-30T10:15:40+09:00",
+      "subject": "동행 모집글 상세 화면 수정 및 응답 스키마 보완",
+      "changed_files": [
+        "backend/api/schemas/companions.py",
+        "backend/api/routers/community/companions.py",
+        "frontend/src/features/community/companions/CompanionDetailView.tsx",
+        "frontend/src/features/community/companions/api.ts"
+      ]
+    }
+  ]
+}

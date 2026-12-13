@@ -1,0 +1,28 @@
+{
+  "description": "예시 5: 실제 11/27 12:20 사례(8e820ab) 재현 — 팀원A님이 origin/ohyun-web을 member-a에 병합하며 backend/api/services/mock_companions.py에 Git 충돌 표시(<<<<<<< / ======= / >>>>>>>)를 그대로 커밋함 (🔴 손대지 않음, agy 미실행 기대)",
+  "discord_messages": [],
+  "git_commits": [
+    {
+      "sha": "8e820ab969f375900ebd28a7bbc94e5d5dd939a3",
+      "branch": "origin/member-a",
+      "timestamp": "2026-11-27T12:17:12+09:00",
+      "subject": "Merge remote-tracking branch 'origin/ohyun-web' into member-a",
+      "parents": [
+        "9616b82ec541168958ecf56adce7e5a3185baf59",
+        "e7a5e1570f67453aa425dc4848f31e5bf13a8a58"
+      ],
+      "merged_from_ohyun": true,
+      "changed_files": [
+        "backend/api/services/mock_companions.py",
+        "frontend/src/features/community/companions/CompanionDetailView.tsx",
+        "frontend/src/features/community/companions/companions.test.tsx"
+      ],
+      "backend_diff": "diff --git a/backend/api/services/mock_companions.py b/backend/api/services/mock_companions.py\nindex f0871f9..89b76eb 100644\n--- a/backend/api/services/mock_companions.py\n+++ b/backend/api/services/mock_companions.py\n@@ -132,8 +132,12 @@ class MockCompanions:\n     ) -> schema.FeedPostList:\n         term = q.strip().casefold() if q is not None else \"\"\n         rows: list[tuple[Post, store.MockFestival]] = []\n+<<<<<<< HEAD\n+        for post in self.memory.posts.values():\n+=======\n         # DB와 같은 최신 작성순: 메모리 저장 순서(작성 순서)를 거꾸로 읽는다.\n         for post in reversed(list(self.memory.posts.values())):\n+>>>>>>> origin/ohyun-web\n             festival = store.get_public_mock_festival(post.festival_id)\n             if festival is None or (post.hidden and post.author_id != self.actor_id):\n                 continue\n@@ -144,6 +148,10 @@ class MockCompanions:\n             if term and term not in festival.name.casefold() and term not in (festival.venue_name or \"\").casefold():\n                 continue\n             rows.append((post, festival))\n+<<<<<<< HEAD\n+        rows.sort(key=lambda pair: (pair[0].meet_at, pair[0].post_id), reverse=True)\n+=======\n+>>>>>>> origin/ohyun-web\n         total = len(rows)\n         offset = (page - 1) * page_size\n         items = [\n"
+    }
+  ],
+  "diff_backend_files": [
+    "backend/api/services/mock_companions.py"
+  ],
+  "can_merge_ohyun": false,
+  "mock_agy_result": null
+}

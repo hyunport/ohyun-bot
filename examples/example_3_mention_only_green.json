@@ -1,0 +1,45 @@
+{
+  "description": "예시 3: 팀원A님이 멘션으로만 요청('동행 글 목록에 축제 이름 칸 추가해 주세요'), 팀원 커밋 없음, agy가 backend 2파일 구현·시험 통과·동작 변경 없음·작업 중 파일 겹침 없음 (🟢 자동 반영 기대)",
+  "discord_messages": [
+    {
+      "id": "100000000000000014",
+      "channel_id": "100000000000000007",
+      "channel_name": "ui공유",
+      "timestamp": "2026-11-27T11:30:00+09:00",
+      "author": {
+        "id": "100000000000000008",
+        "username": "jyeyeyej",
+        "global_name": "AIO 1기_팀원A",
+        "bot": false
+      },
+      "mention_everyone": false,
+      "mentions": [
+        {
+          "id": "100000000000000002"
+        }
+      ],
+      "content": "<@100000000000000002> 동행 글 목록에 축제 이름 칸 추가해 주세요"
+    }
+  ],
+  "git_commits": [],
+  "can_merge_ohyun": true,
+  "busy_files": [],
+  "mock_agy_result": {
+    "level": "green",
+    "summary": "동행 글 목록 응답에 festival_name(축제 이름) 필드를 추가하고 백엔드 시험 통과를 확인했습니다.",
+    "changed_files": [
+      "backend/api/schemas/companions.py",
+      "backend/tests/api/test_companions.py"
+    ],
+    "tests": {
+      "passed": 744,
+      "failed": 0,
+      "skipped": 98,
+      "command": "cd backend && uv run --offline --with-requirements api/requirements.txt --with-requirements requirements-dev.txt pytest tests -q --ignore=tests/agents"
+    },
+    "behavior_change": false,
+    "behavior_change_reason": "기존 응답 필드를 그대로 유지하고 선택 필드 festival_name만 추가함",
+    "reply_text": "팀원A님 동행 글 목록 응답에 축제 이름(festival_name) 칸 추가하고 백엔드 시험(744 통과·0 실패) 확인했어요! ohyun·ohyun-web에 반영하고 시연 노트북도 갱신해 두었습니다.",
+    "commit": "c3d4e5f6a7b8901234567890abcdef1234567890"
+  }
+}
