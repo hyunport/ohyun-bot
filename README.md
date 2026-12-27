@@ -77,3 +77,7 @@ python3 -m unittest discover -s tests
 
 - 공개용 사본입니다. 팀원 이름은 `팀원A~D`로, Discord ID와 내부 주소는 예시 값으로 바꿨습니다.
 - 자세한 동작 설명은 [docs/DETAILS.md](docs/DETAILS.md)에 있습니다.
+
+## 회고 (Velog)
+
+- [Personal 2 | 팀 프로젝트의 귀찮은 Discord·GitHub 확인을 개인 봇(ohyun-bot)으로 자동화하기 🤖](https://velog.io/@hyunport/Personal-2-%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%9D%98-%EA%B7%80%EC%B0%AE%EC%9D%80-DiscordGitHub-%ED%99%95%EC%9D%B8%EC%9D%84-%EA%B0%9C%EC%9D%B8-%EB%B4%87ohyun-bot%EC%9C%BC%EB%A1%9C-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0)
